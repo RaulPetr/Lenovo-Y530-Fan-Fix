@@ -36,7 +36,7 @@ def generate_test_logs(output_file=None):
     # Generate simulated data - write directly to file in append mode
     with open(LOG_FILE, 'a', encoding='utf-8') as f:
         current_temp = 65
-        fan_state = 0  # 0=OFF, 1=LOW, 2=MID, ..., 9=HIGH
+        fan_state = 0  # 0=ON, 1=LOW, 2=MID, ..., 9=OFF
         
         base_time = datetime(2026, 12, 13, 14, 30, 0)
         
@@ -50,22 +50,22 @@ def generate_test_logs(output_file=None):
                 current_temp = 85
             
             # Simulate fan state changes based on temperature
-            # When temp >= 80, fan should be ON (state 9)
-            # When temp < 55, fan should be OFF (state 0)
+            # When temp >= 80, fan should be ON (state 0)
+            # When temp < 55, fan should be OFF (state 9)
             if current_temp >= 80:
-                fan_state = min(fan_state + 1, 9)
-            elif current_temp <= 55:
                 fan_state = max(fan_state - 1, 0)
+            elif current_temp <= 55:
+                fan_state = min(fan_state + 1, 9)
             
-            # Simulate fan speed (0-255, higher when ON)
-            if fan_state == 9:
-                base_speed = random.randint(64, 128)
+            # Simulate fan percentage (0-100)
+            if fan_state == 0:
+                base_speed = random.randint(64, 100)
                 variance = random.randint(0, 32)
-                fan_speed = base_speed + (variance * random.random())
+                fan_speed = min(base_speed + int(variance * random.random()), 100)
             else:
                 # Low speed when fans are on but not at full
-                if fan_state > 0:
-                    fan_speed = int(fan_state * 15)  # state 1-8 gives speeds 15-120
+                if fan_state < 9:
+                    fan_speed = int((9 - fan_state) * 10)  # states 1-8 give 80-10 percent
                 else:
                     fan_speed = 0
             
@@ -80,8 +80,8 @@ def generate_test_logs(output_file=None):
             time_str = ts.strftime('%H:%M:%S')
             date_str = ts.strftime('%m/%d/%Y')
             
-            # Log entry - use ASCII-compatible format: state=X, temp=Y, fan=Z (no °C or %)
-            f.write(f'{date_str} {time_str}, state={fan_state}, temp={int(current_temp)}, fan={int(fan_speed)}\n')
+            fan_state_name = 'OFF' if fan_state == 9 else 'ON'
+            f.write(f'{date_str} {time_str}, fan_state={fan_state_name}, temperature={int(current_temp)} C, fan_percentage={int(fan_speed)}%\n')
     
     # Append summary section to the same file
     with open(LOG_FILE, 'a', encoding='utf-8') as f:

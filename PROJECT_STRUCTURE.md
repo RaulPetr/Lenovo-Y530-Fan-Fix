@@ -37,10 +37,10 @@ The main monitoring service that:
 
 **Configuration:**
 ```batch
-set TEMP_THRESHOLD=80          ; Fan ON threshold (°C)
-set MIN_TEMP_TO_OFF=55         ; Fan OFF threshold (°C)
-set FAN_DELAY_SECONDS=10       ; Hysteresis delay (seconds)
-set STARTUP_DELAY_SECONDS=30   ; Startup delay (seconds)
+set "TEMP_THRESHOLD=80"
+set "MIN_TEMP_TO_OFF=55"
+set "FAN_DELAY_SECONDS=10"
+set "STARTUP_DELAY_SECONDS=30"
 ```
 
 #### `Fan_freeze_speed.bat`

@@ -4,7 +4,7 @@
 Displays real-time log analysis with ASCII charts.
 Usage: fan_fix_visualizer.py [log_file]
 
-If no argument provided, reads from %TEMP%\LenovoFanFix.log
+If no argument provided, reads from %ProgramData%\LenovoFanFix\LenovoFanFix.log
 """
 
 import os
@@ -13,47 +13,29 @@ import sys
 
 def parse_log_entry(line):
     """Parse a single log entry line."""
-    # Expected format: 12/13/2026 14:30:00, state=0, temp=67, fan=0
-    
-    parts = line.split(',')
-    if len(parts) < 4:
+    # 12/13/2026 14:30:00, fan_state=OFF, temperature=67 C, fan_percentage=0%
+
+    if '|' in line:
         return None
-    
+
     try:
-        # Extract date and time (first part before comma)
-        date_time = parts[0].strip()
-        
-        # Extract state value - format is "state=X"
-        state_part = parts[1]
-        if '=' in state_part:
-            state = int(state_part.split('=')[1])
-        else:
-            return None
-        
-        # Extract temperature - format is "temp=Y" 
-        temp_part = parts[2]
-        if '=' in temp_part:
-            temp_str = temp_part.split('=')[1]
-        else:
-            return None
-            
-        temp_str = temp_str.replace('°C', '').replace('\u00b0C', '')
-        temp = float(temp_str) if temp_str and temp_str.strip() else 0
-        
-        # Extract fan speed - format is "fan=Z"
-        fan_part = parts[3]
-        if '=' in fan_part:
-            fan_speed = int(fan_part.split('=')[1])
-        else:
-            return None
+        state_index = line.index('fan_state=')
+        temperature_index = line.index(', temperature=', state_index)
+        fan_index = line.index(', fan_percentage=', temperature_index)
+
+        date_time = line[:state_index].strip().rstrip(',').strip()
+        fan_state = line[state_index + 10:temperature_index].strip()
+        temperature = line[temperature_index + 14:fan_index].strip()
+        temperature = temperature.replace(' C', '').strip()
+        fan_percentage = line[fan_index + 17:].strip().rstrip('%').strip()
         
         return {
             'date_time': date_time,
-            'state': state,
-            'temp': temp,
-            'fan_speed': fan_speed
+            'fan_state': fan_state,
+            'temperature': float(temperature),
+            'fan_percentage': int(fan_percentage)
         }
-    except (ValueError, IndexError):
+    except (ValueError, IndexError, StopIteration):
         return None
 
 
@@ -98,13 +80,13 @@ def visualize_log(log_file):
         return
     
     # Calculate statistics
-    fan_on_count = sum(1 for e in entries if e['state'] == 9)
-    fan_off_count = sum(1 for e in entries if e['state'] == 0)
+    fan_on_count = sum(1 for e in entries if e['fan_state'] == 'ON')
+    fan_off_count = sum(1 for e in entries if e['fan_state'] == 'OFF')
     
-    high_temp_count = sum(1 for e in entries if e['temp'] >= 80)
-    low_temp_count = sum(1 for e in entries if e['temp'] < 55)
+    high_temp_count = sum(1 for e in entries if e['temperature'] >= 80)
+    low_temp_count = sum(1 for e in entries if e['temperature'] < 55)
     
-    temp_sum = sum(e['temp'] for e in entries)
+    temp_sum = sum(e['temperature'] for e in entries)
     avg_temp = temp_sum / total_entries
     
     # Calculate percentages
@@ -139,7 +121,7 @@ def visualize_log(log_file):
     print("Temperature Trend:")
     for i, entry in enumerate(entries):
         if i < 10:
-            print(f"  [{i+1}] {entry['date_time']} - {entry['temp']:.1f}")
+            print(f"  [{i+1}] {entry['date_time']} - {entry['temperature']:.1f}")
     
     print()
     print("=" * 80)
@@ -161,9 +143,11 @@ def main():
     if len(sys.argv) > 1:
         LOG_FILE = sys.argv[1]
     else:
-        # Default to temp directory (Windows style)
-        TEMP_DIR = os.environ.get('TEMP', '%TEMP%')
-        LOG_FILE = os.path.join(TEMP_DIR, 'LenovoFanFix.log')
+        LOG_FILE = os.path.join(
+            os.environ.get('ProgramData', r'C:\ProgramData'),
+            'LenovoFanFix',
+            'LenovoFanFix.log'
+        )
     
     print("=" * 80)
     print("Lenovo FanFix - Real-Time Log Visualizer")

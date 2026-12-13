@@ -5,11 +5,12 @@ setlocal EnableDelayedExpansion
 :: Lenovo FanFix Log Visualizer
 :: Displays real-time log analysis with ASCII charts
 :: Usage: FanFix_Visualizer.bat [log_file]
-:: If no argument provided, reads from %TEMP%\LenovoFanFix.log
+:: If no argument provided, reads from %ProgramData%\LenovoFanFix\LenovoFanFix.log
 :: ============================================================================
 
-set LOG_FILE=%~1
-if "!LOG_FILE!"=="" set LOG_FILE=%TEMP%\LenovoFanFix.log
+set "LOG_FILE=%~1"
+if "!LOG_FILE!"=="" set "LOG_FILE=%ProgramData%\LenovoFanFix\LenovoFanFix.log"
+if not exist "!LOG_FILE!" if exist "%TEMP%\LenovoFanFix.log" set "LOG_FILE=%TEMP%\LenovoFanFix.log"
 set OUTPUT_WIDTH=80
 set OUTPUT_HEIGHT=25
 

@@ -24,10 +24,10 @@
 ```batch
 setlocal EnableDelayedExpansion
 :: Configuration section for easy editing
-set TEMP_THRESHOLD=80
-set MIN_TEMP_TO_OFF=55
-set FAN_DELAY_SECONDS=10     ; Hysteresis to prevent cycling
-set STARTUP_DELAY_SECONDS=30
+set "TEMP_THRESHOLD=80"
+set "MIN_TEMP_TO_OFF=55"
+set "FAN_DELAY_SECONDS=10"
+set "STARTUP_DELAY_SECONDS=30"
 
 :: Error checking
 if not exist "ec-probe.exe" (

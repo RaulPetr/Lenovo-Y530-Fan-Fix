@@ -4,10 +4,10 @@ Enhanced fan control solution for Lenovo Legion Y530 with improved monitoring, l
 
 ## Features
 
-- **Real-time Monitoring**: Tracks temperature, fan state, and speed every 5 seconds
+- **Real-time Monitoring**: Tracks temperature, fan state, and speed every 10 seconds
 - **Configurable Thresholds**: Customize temperature thresholds in the configuration section
 - **Hysteresis Protection**: Prevents rapid on/off cycling of fans
-- **Comprehensive Logging**: Logs all events to `%TEMP%\LenovoFanFix.log`
+- **Comprehensive Logging**: Logs all events to `%ProgramData%\LenovoFanFix\LenovoFanFix.log`
 - **Real-Time Visualization**: Built-in log visualizer for instant analysis
 - **Python Optimizer**: Advanced fan curve optimization with statistical analysis
 
@@ -37,7 +37,8 @@ Download and install [Notebook Fan Control](https://github.com/hirschmann/nbfc/r
 
 #### Option A: Using NSSM (Recommended)
 ```cmd
-nssm install LenovoFanFix "F:\AI\playground\Lenovo-Y530-Fan-Fix\Fan-Service.bat"
+nssm install LenovoFanFix "D:\repos\Lenovo-Y530-Fan-Fix\src\services\Fan-Service.bat"
+nssm set LenovoFanFix AppDirectory "D:\repos\Lenovo-Y530-Fan-Fix\src\services"
 nssm start LenovoFanFix
 ```
 
@@ -53,7 +54,7 @@ FanFix_Visualizer.bat
 
 Or view the log file directly:
 ```cmd
-type %TEMP%\LenovoFanFix.log
+type %ProgramData%\LenovoFanFix\LenovoFanFix.log
 ```
 
 ### 4. Advanced Optimization (Python)
@@ -73,10 +74,10 @@ python fan_curve_optimizer.py --duration 1800 --threshold 75 --min-off 45
 Edit the configuration section in `Fan-Service.bat`:
 
 ```batch
-set TEMP_THRESHOLD=80          ; Temperature above which fans should turn ON (°C)
-set MIN_TEMP_TO_OFF=55         ; Temperature below which fans can be OFF (°C)
-set FAN_DELAY_SECONDS=10       ; Hysteresis delay in seconds
-set STARTUP_DELAY_SECONDS=30   ; Delay before starting
+set "TEMP_THRESHOLD=80"
+set "MIN_TEMP_TO_OFF=55"
+set "FAN_DELAY_SECONDS=10"
+set "STARTUP_DELAY_SECONDS=10"
 ```
 
 ## Service Management
@@ -106,7 +107,7 @@ sc query LenovoFanFix
 
 2. Check the log file for errors:
    ```cmd
-   type %TEMP%\LenovoFanFix.log
+      type %ProgramData%\LenovoFanFix\LenovoFanFix.log
    ```
 
 3. Reinstall Notebook Fan Control if needed

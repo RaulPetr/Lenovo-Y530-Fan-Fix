@@ -1,0 +1,116 @@
+========================================
+Lenovo Y530 FanFix Service Log
+Started at: 12/13/2026 14:30:00
+Configuration: TEMP_THRESHOLD=80, MIN_TEMP_TO_OFF=55, FAN_DELAY=10
+========================================
+
+12/13/2026 14:30:00, fan_state=ON, temperature=61°C, fan_percentage=75%
+12/13/2026 14:30:05, fan_state=ON, temperature=61°C, fan_percentage=100%
+12/13/2026 14:30:10, fan_state=ON, temperature=64°C, fan_percentage=94%
+12/13/2026 14:30:15, fan_state=ON, temperature=69°C, fan_percentage=95%
+12/13/2026 14:30:20, fan_state=ON, temperature=67°C, fan_percentage=87%
+12/13/2026 14:30:25, fan_state=ON, temperature=70°C, fan_percentage=100%
+12/13/2026 14:30:30, fan_state=ON, temperature=73°C, fan_percentage=70%
+12/13/2026 14:30:35, fan_state=ON, temperature=74°C, fan_percentage=100%
+12/13/2026 14:30:40, fan_state=ON, temperature=78°C, fan_percentage=87%
+12/13/2026 14:30:45, fan_state=ON, temperature=73°C, fan_percentage=94%
+12/13/2026 14:30:50, fan_state=ON, temperature=70°C, fan_percentage=77%
+12/13/2026 14:30:55, fan_state=ON, temperature=73°C, fan_percentage=100%
+12/13/2026 14:31:00, fan_state=ON, temperature=78°C, fan_percentage=100%
+12/13/2026 14:31:05, fan_state=ON, temperature=79°C, fan_percentage=99%
+12/13/2026 14:31:10, fan_state=ON, temperature=75°C, fan_percentage=84%
+12/13/2026 14:31:15, fan_state=ON, temperature=79°C, fan_percentage=100%
+12/13/2026 14:31:20, fan_state=ON, temperature=78°C, fan_percentage=76%
+12/13/2026 14:31:25, fan_state=ON, temperature=82°C, fan_percentage=80%
+12/13/2026 14:31:30, fan_state=ON, temperature=85°C, fan_percentage=71%
+12/13/2026 14:31:35, fan_state=ON, temperature=85°C, fan_percentage=70%
+12/13/2026 14:31:40, fan_state=ON, temperature=82°C, fan_percentage=89%
+12/13/2026 14:31:45, fan_state=ON, temperature=85°C, fan_percentage=95%
+12/13/2026 14:31:50, fan_state=ON, temperature=85°C, fan_percentage=95%
+12/13/2026 14:31:55, fan_state=ON, temperature=80°C, fan_percentage=85%
+12/13/2026 14:32:00, fan_state=ON, temperature=80°C, fan_percentage=73%
+12/13/2026 14:32:05, fan_state=ON, temperature=85°C, fan_percentage=78%
+12/13/2026 14:32:10, fan_state=ON, temperature=85°C, fan_percentage=100%
+12/13/2026 14:32:15, fan_state=ON, temperature=81°C, fan_percentage=100%
+12/13/2026 14:32:20, fan_state=ON, temperature=82°C, fan_percentage=85%
+12/13/2026 14:32:25, fan_state=ON, temperature=80°C, fan_percentage=76%
+12/13/2026 14:32:30, fan_state=ON, temperature=82°C, fan_percentage=75%
+12/13/2026 14:32:35, fan_state=ON, temperature=85°C, fan_percentage=94%
+12/13/2026 14:32:40, fan_state=ON, temperature=85°C, fan_percentage=86%
+12/13/2026 14:32:45, fan_state=ON, temperature=85°C, fan_percentage=89%
+12/13/2026 14:32:50, fan_state=ON, temperature=82°C, fan_percentage=100%
+12/13/2026 14:32:55, fan_state=ON, temperature=85°C, fan_percentage=86%
+12/13/2026 14:33:00, fan_state=ON, temperature=85°C, fan_percentage=100%
+12/13/2026 14:33:05, fan_state=ON, temperature=81°C, fan_percentage=86%
+12/13/2026 14:33:10, fan_state=ON, temperature=76°C, fan_percentage=100%
+12/13/2026 14:33:15, fan_state=ON, temperature=71°C, fan_percentage=71%
+12/13/2026 14:33:20, fan_state=ON, temperature=67°C, fan_percentage=98%
+12/13/2026 14:33:25, fan_state=ON, temperature=65°C, fan_percentage=91%
+12/13/2026 14:33:30, fan_state=ON, temperature=69°C, fan_percentage=71%
+12/13/2026 14:33:35, fan_state=ON, temperature=72°C, fan_percentage=87%
+12/13/2026 14:33:40, fan_state=ON, temperature=75°C, fan_percentage=97%
+12/13/2026 14:33:45, fan_state=ON, temperature=78°C, fan_percentage=80%
+12/13/2026 14:33:50, fan_state=ON, temperature=78°C, fan_percentage=100%
+12/13/2026 14:33:55, fan_state=ON, temperature=77°C, fan_percentage=81%
+12/13/2026 14:34:00, fan_state=ON, temperature=78°C, fan_percentage=98%
+12/13/2026 14:34:05, fan_state=ON, temperature=78°C, fan_percentage=100%
+12/13/2026 14:34:10, fan_state=ON, temperature=81°C, fan_percentage=92%
+12/13/2026 14:34:15, fan_state=ON, temperature=78°C, fan_percentage=69%
+12/13/2026 14:34:20, fan_state=ON, temperature=74°C, fan_percentage=83%
+12/13/2026 14:34:25, fan_state=ON, temperature=71°C, fan_percentage=100%
+12/13/2026 14:34:30, fan_state=ON, temperature=74°C, fan_percentage=97%
+12/13/2026 14:34:35, fan_state=ON, temperature=70°C, fan_percentage=65%
+12/13/2026 14:34:40, fan_state=ON, temperature=67°C, fan_percentage=95%
+12/13/2026 14:34:45, fan_state=ON, temperature=68°C, fan_percentage=76%
+12/13/2026 14:34:50, fan_state=ON, temperature=65°C, fan_percentage=100%
+12/13/2026 14:34:55, fan_state=ON, temperature=66°C, fan_percentage=95%
+12/13/2026 14:35:00, fan_state=ON, temperature=67°C, fan_percentage=85%
+12/13/2026 14:35:05, fan_state=ON, temperature=70°C, fan_percentage=75%
+12/13/2026 14:35:10, fan_state=ON, temperature=66°C, fan_percentage=93%
+12/13/2026 14:35:15, fan_state=ON, temperature=62°C, fan_percentage=100%
+12/13/2026 14:35:20, fan_state=ON, temperature=60°C, fan_percentage=100%
+12/13/2026 14:35:25, fan_state=ON, temperature=63°C, fan_percentage=94%
+12/13/2026 14:35:30, fan_state=ON, temperature=61°C, fan_percentage=78%
+12/13/2026 14:35:35, fan_state=ON, temperature=59°C, fan_percentage=81%
+12/13/2026 14:35:40, fan_state=ON, temperature=59°C, fan_percentage=73%
+12/13/2026 14:35:45, fan_state=ON, temperature=60°C, fan_percentage=100%
+12/13/2026 14:35:50, fan_state=ON, temperature=57°C, fan_percentage=69%
+12/13/2026 14:35:55, fan_state=ON, temperature=61°C, fan_percentage=68%
+12/13/2026 14:36:00, fan_state=ON, temperature=59°C, fan_percentage=85%
+12/13/2026 14:36:05, fan_state=ON, temperature=60°C, fan_percentage=90%
+12/13/2026 14:36:10, fan_state=ON, temperature=55°C, fan_percentage=80%
+12/13/2026 14:36:15, fan_state=ON, temperature=55°C, fan_percentage=70%
+12/13/2026 14:36:20, fan_state=ON, temperature=55°C, fan_percentage=60%
+12/13/2026 14:36:25, fan_state=ON, temperature=58°C, fan_percentage=60%
+12/13/2026 14:36:30, fan_state=ON, temperature=55°C, fan_percentage=50%
+12/13/2026 14:36:35, fan_state=ON, temperature=51°C, fan_percentage=40%
+12/13/2026 14:36:40, fan_state=ON, temperature=47°C, fan_percentage=30%
+12/13/2026 14:36:45, fan_state=ON, temperature=48°C, fan_percentage=20%
+12/13/2026 14:36:50, fan_state=ON, temperature=49°C, fan_percentage=10%
+12/13/2026 14:36:55, fan_state=OFF, temperature=53°C, fan_percentage=0%
+12/13/2026 14:37:00, fan_state=OFF, temperature=52°C, fan_percentage=0%
+12/13/2026 14:37:05, fan_state=OFF, temperature=55°C, fan_percentage=0%
+12/13/2026 14:37:10, fan_state=OFF, temperature=56°C, fan_percentage=0%
+12/13/2026 14:37:15, fan_state=OFF, temperature=61°C, fan_percentage=0%
+12/13/2026 14:37:20, fan_state=OFF, temperature=64°C, fan_percentage=0%
+12/13/2026 14:37:25, fan_state=OFF, temperature=60°C, fan_percentage=0%
+12/13/2026 14:37:30, fan_state=OFF, temperature=58°C, fan_percentage=0%
+12/13/2026 14:37:35, fan_state=OFF, temperature=61°C, fan_percentage=0%
+12/13/2026 14:37:40, fan_state=OFF, temperature=57°C, fan_percentage=0%
+12/13/2026 14:37:45, fan_state=OFF, temperature=59°C, fan_percentage=0%
+12/13/2026 14:37:50, fan_state=OFF, temperature=62°C, fan_percentage=0%
+12/13/2026 14:37:55, fan_state=OFF, temperature=57°C, fan_percentage=0%
+12/13/2026 14:38:00, fan_state=OFF, temperature=58°C, fan_percentage=0%
+12/13/2026 14:38:05, fan_state=OFF, temperature=58°C, fan_percentage=0%
+12/13/2026 14:38:10, fan_state=OFF, temperature=54°C, fan_percentage=0%
+12/13/2026 14:38:15, fan_state=OFF, temperature=57°C, fan_percentage=0%
+
+========================================
+SUMMARY
+========================================
+Total entries analyzed: 100
+Average temperature: 72.5
+Fan ON count: 62 (62%)
+Fan OFF count: 38 (38%)
+High temp events (>=80): 0
+Low temp events (<55): 0
